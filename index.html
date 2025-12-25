@@ -1,0 +1,101 @@
+<html>
+<head>
+    <title> Bday App </title>
+    <style>
+        * { 
+    font-size: 40px; 
+    text-align:center; 
+}
+
+body { 
+    background-color: LavenderBlush; 
+}
+
+h1 { 
+    background-color: HotPink;
+    color:white;
+    border:solid; 
+    width:40%; 
+    border-color: DeepPink;
+    border-radius:30px;
+    border-width:6px;
+    margin:2% auto; 
+    padding:2%;
+    text-align:center; 
+}
+
+input[type=radio]{ 
+    height:0.8em; 
+    width:5%; 
+    padding:5%;
+    margin-left:50px;       
+}
+
+h2{
+    font-family:Segoe UI;
+}
+
+input[type="submit"] {
+  background-color: DeepPink;
+  color: white;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  padding: 10px 20px;
+  border: solid;
+  width:20%;
+  border-color: HotPink;
+  border-width: 4px;
+}
+
+
+        input[type="submit"]:hover {
+            background-color: #ddd;
+        }
+
+        #msg {
+            margin-top: 35px;
+            font-size: 45px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Birthday App</h1>
+
+    <form onsubmit="operation()">
+        <input type="submit" value="Add Person"/>
+        <input type="submit" value="Remove Person"/>
+        <input type="submit" value="Show Guest List"/>
+    </form>
+
+    <h2 id="msg"></h2>
+
+    <script>
+        let friends = ["sagar", "kamal"];
+        
+        function operation() {
+            event.preventDefault();
+            let action = document.activeElement.value;
+            let msg = document.getElementById("msg");
+            
+            if (action === "Add Person") {
+                let n = prompt("Enter Name to be Added");
+                if (n.trim() !== "") {
+                    friends.push(n);
+                }
+            } else if (action === "Remove Person") {
+                let n = prompt("Enter Name to be Removed");
+                if (n.trim() !== "") {
+                    let pos = friends.indexOf(n);
+                    if (pos != -1) {
+                        friends.splice(pos, 1);
+                    } else {
+                        alert(n + " not found");
+                    }
+                }
+            } else if (action === "Show Guest List") {
+                msg.innerHTML = friends;
+            }
+        }
+    </script>
+</body>
+</html>
